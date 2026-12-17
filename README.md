@@ -20,7 +20,7 @@ options, la saisie du nom et l'écran titre.
 
 ## 1.1 Ce qu'il vous faut
 
-Le patch : `patch/Unitron_2_FR_v1.0.ips`.
+Le patch : `patch/Unitron_2_FR_v1.0.1.ips`.
 
 **Votre propre** copie de la cartouche **japonaise**, non modifiée et sans en-tête. Aucune ROM
 n'est fournie ici. Vérifiez-la :
@@ -59,7 +59,7 @@ Fabriquez une fois pour toutes une ROM patchée :
 - ou avec l'outil fourni (Python 3) :
 
   ```
-  python tools/ips.py apply "Kikou Seiki Unitron - Sono Tsuide. Hikari Umareru Chi Yori. (Japan).ngc" patch/Unitron_2_FR_v1.0.ips Unitron_2_FR.ngc
+  python tools/ips.py apply "Kikou Seiki Unitron - Sono Tsuide. Hikari Umareru Chi Yori. (Japan).ngc" patch/Unitron_2_FR_v1.0.1.ips Unitron_2_FR.ngc
   ```
 
 La ROM obtenue doit avoir ces empreintes, quel que soit l'outil :
@@ -70,7 +70,9 @@ La ROM obtenue doit avoir ces empreintes, quel que soit l'outil :
 | CRC32 | `1DEE345D` |
 | SHA-1 | `3b59bdb8c664d650e4d542ab4ba8630a4235bd4d` |
 
-## 1.4 Ce qui a été vérifié, ce qui ne l'a pas été (v1.0)
+## 1.4 Ce qui a été vérifié, ce qui ne l'a pas été (v1.0.1)
+
+**Nouveau en v1.0.1** : correction du fichier de patch seulement, la traduction ne change pas. La v1.0 laissait à l'outil de patch le soin de remplir une partie de la zone ajoutée (2 Mio → 4 Mio) avec des zéros ; certains outils la remplissent avec des FF, ce qui abîmait le jeu (lettres ou textes manquants). Le patch écrit maintenant tout lui-même. La ROM française obtenue est identique à celle de la v1.0 (mêmes empreintes).
 
 Vérifié à l'émulateur : écran titre, menu principal, écran des fichiers, saisie des noms (pilote,
 partenaire, Elel) et écran de confirmation, combat d'introduction (commandes, choix d'arme,
